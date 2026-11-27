@@ -21,7 +21,19 @@ import ghl6 from '@/assets/workflows/ghl-6.png';
 import ghl7 from '@/assets/workflows/ghl-7.png';
 import ghl8 from '@/assets/workflows/ghl-8.png';
 export type Platform='n8n'|'Make'|'Zapier'|'GoHighLevel';
-export type Project={title:string;platform:Platform;image:string;description?:string;problem?:string;solution?:string;steps?:string[];tags?:string[];featured?:boolean;errorImage?:string;caseStudy?:'northline'|'clearnest'|'lead-reactivation'|'invoice-review';loomId?:string};
+export type Project = {
+  title: string;
+  platform: Platform;
+  image: string;
+  description?: string;
+  problem?: string;
+  solution?: string;
+  steps?: string[];
+  tags?: string[];
+  errorImage?: string;
+  caseStudy?: 'northline' | 'clearnest' | 'lead-reactivation' | 'invoice-review';
+  loomId?: string;
+} & ({ featured: true; outcome: string } | { featured?: false; outcome?: never });
 export const invoiceReview: Project = {
   title: 'Supplier Invoice Review',
   platform: 'n8n',
@@ -29,14 +41,51 @@ export const invoiceReview: Project = {
   featured: true,
   caseStudy: 'invoice-review',
   loomId: '137b6b3ef4be40d995aa2b9b92260d09',
-  description: 'See which supplier invoices match Zoho Books and which need a closer look. A sample run flagged a $180 difference and explained what to check.',
+  description: 'Before a bill goes for payment, the bookkeeper can see how the supplier’s invoice compares with the amounts and items in Zoho Books.',
+  outcome: 'You can catch a possible overpayment before you approve a bill. Your bookkeeper can go straight to the charges that need checking, without comparing every invoice line by line.',
   tags: ['$180 difference flagged', 'Matching bill confirmed', 'Clear review notes'],
 };
 export const projects:Project[]=[
-{title:'ClearNest — AI Receptionist',platform:'n8n',image:clearnest,featured:true,caseStudy:'clearnest',description:'Turn a caller’s request into a booked phone callback, saved customer details and an email for the owner.',problem:'A cleaning business owner is busy on jobs, while customer calls need attention and follow-up.',solution:'Alex, the AI receptionist, checks available times, books an owner callback and passes along the customer’s details. Callers can also leave a message.',tags:['Vapi','Google Calendar','Google Sheets','Gmail']},
+{
+  title: 'ClearNest — AI Receptionist',
+  platform: 'n8n',
+  image: clearnest,
+  featured: true,
+  caseStudy: 'clearnest',
+  description: 'When the cleaning business owner is out on a job, Alex answers inquiries. Callers can choose a time to hear back or leave a message.',
+  outcome: 'A new lead can book a callback during the first call. The owner gets the appointment on their calendar and an email with the caller’s number and the details of the cleaning request.',
+  problem: 'The owner is often cleaning when a new customer calls about a job.',
+  solution: 'Alex offers available callback times, confirms the caller’s choice and sends the owner the details.',
+  tags: ['Vapi', 'Google Calendar', 'Google Sheets', 'Gmail'],
+},
+{
+  title: 'AI-Powered Lead Reactivation',
+  platform: 'n8n',
+  image: lead,
+  errorImage: errors,
+  featured: true,
+  caseStudy: 'lead-reactivation',
+  loomId: 'c620d97b4692454b8fe22b198871718b',
+  description: 'A personal check-in goes to eligible leads after more than 30 days without activity, giving people who put an inquiry on hold an easy way to reconnect.',
+  outcome: 'Your sales team can see in the CRM which past leads have shown interest again, without sorting through every email. At handoff, the team gets the lead’s latest reply and a link to their record, so a salesperson can pick up where the conversation left off.',
+  problem: 'A prospect asks about a service, puts it on hold, and slips off the team’s follow-up list.',
+  solution: 'Send a personal check-in, update the contact’s status from their reply, and keep the conversation together in Gmail.',
+  steps: ['Find eligible contacts in HubSpot.', 'Send and log a check-in.', 'Route the reply and update the contact’s status.', 'Alert the team when a conversation needs a person.'],
+  tags: ['HubSpot', 'Cohere AI', 'Gmail', 'Slack'],
+},
 invoiceReview,
-{title:'AI-Powered Lead Reactivation',platform:'n8n',image:lead,errorImage:errors,featured:true,caseStudy:'lead-reactivation',description:'Reconnect with people who went quiet. Send personal check-ins, sort their replies and give the sales team a clear next step.',problem:'Past inquiries sit in the contact list while manual follow-up gets pushed aside.',solution:'A daily workflow sends personal check-in emails, helps handle early replies and updates each contact’s record.',steps:['Find past contacts in HubSpot who should receive a follow-up.','Use AI to draft a check-in, send it through Gmail and record that it was sent.','Sort replies into interest, questions, declines or unclear responses.','Update contact records and hand over to a person after 2 AI replies.'],tags:['HubSpot','Cohere AI','Gmail','Slack']},
-{title:'Northline — Booking Automation',platform:'n8n',image:northline,featured:true,caseStudy:'northline',description:'Get booking details to the planning team without copying them by hand. Keep one event record and let staff approve changes.',problem:'Sales records the booking in Pipedrive. Operations has to copy it into Airtable, find the right records and keep up with every change.',solution:'Four connected workflows prepare the event, flag missing details and keep staff in control of changes through Slack.',tags:['Pipedrive','n8n','Airtable','Slack','Postgres / Supabase']},
+{
+  title: 'Northline — Booking Automation',
+  platform: 'n8n',
+  image: northline,
+  featured: true,
+  caseStudy: 'northline',
+  description: 'When sales wins a booking, the planner gets an event record with the client, contact and venue already linked. The team can start planning without copying the booking by hand.',
+  outcome: 'When the guest count changed from 65 to 66, staff approved the update on the same event. The rest of their plan stayed in place.',
+  problem: 'The planning team has to recreate bookings from sales and keep track of later changes.',
+  solution: 'The workflow prepares the event, flags missing details and lets staff approve changes in Slack.',
+  tags: ['Pipedrive', 'n8n', 'Airtable', 'Slack', 'Postgres / Supabase'],
+},
 {title:'Webhook Data Pipeline',platform:'Make',image:make1,description:'Capture incoming data, process it, and route it to Google Sheets and email.',problem:'Information arrives in different formats and needs manual copying between tools.',solution:'A webhook starts a connected pipeline with Google Sheets, HTTP requests, JSON parsing, conditional routes, and Gmail.',steps:['Receive incoming information through a custom webhook.','Record data in Google Sheets and branch the workflow.','Process HTTP responses with JSON and text parsing.','Route processed information to Google Sheets or Gmail.'],tags:['Webhooks','Google Sheets','HTTP','Gmail']},
 {title:'AI Content Repurposing',platform:'Zapier',image:zapier2,description:'Give source content a second life with AI-assisted drafting and social publishing.',problem:'Reworking source content for multiple channels takes repetitive effort.',solution:'A Google Drive trigger starts a workflow with AI transcription and content generation, then branches into social publishing steps.',steps:['Pick up a source file from Google Drive and filter it.','Generate a transcription and content drafts with AI by Zapier.','Loop over the generated items and split them into paths.','Send the resulting posts to Facebook Pages and LinkedIn.'],tags:['Google Drive','AI by Zapier','LinkedIn']},
 {title:'Gmail AI Processing',platform:'Make',image:make2},

@@ -6,19 +6,26 @@ import ClearNestCaseStudy from './ClearNestCaseStudy';
 import LeadReactivationCaseStudy from './LeadReactivationCaseStudy';
 import './project-page.css';
 
+const featuredContactQuestions = {
+  clearnest: 'Who answers new inquiries while you’re on a job?',
+  'lead-reactivation': 'Which past inquiries would you like to revisit?',
+  'invoice-review': 'Which invoice checks take up your team’s time?',
+  northline: 'What does your team re-enter after a booking is won?',
+};
+
 export default function ProjectPage({ project, onBack, onDiscuss }: { project: Project; onBack: () => void; onDiscuss: () => void }) {
   return <article className="view-shell project-page">
     <a className="project-back" href="/projects/" onClick={event => followInternalLink(event, onBack)}><ArrowLeft size={18} /> All projects</a>
     <header className="project-page-heading">
       <span className="card-kicker">{project.caseStudy === 'clearnest' ? 'Vapi + n8n' : project.platform} · Portfolio case study</span>
       <h1>{project.title}</h1>
-      <p>{project.caseStudy === 'invoice-review' ? 'Catch invoice errors before paying and spend less time checking bills by hand.' : project.caseStudy === 'clearnest' ? 'A personal project for a fictional cleaning business in Austin, Texas. Built and tested with sample customer details.' : project.caseStudy === 'northline' ? 'A portfolio project for Northline, a fictional event services company.' : 'An independent workflow demonstration built with sample data.'}</p>
+      <p>{project.featured ? project.description : 'An independent workflow demonstration built with sample data.'}</p>
     </header>
     {project.caseStudy === 'invoice-review' ? <div className="project-page-content">
-      <p className="project-page-intro">Drop a supplier invoice into OneDrive. The workflow checks the dates, items and totals against the bill in Zoho Books and records what matched or needs review in Google Sheets.</p>
-      <section className="project-page-summary" aria-label="Sample results">
-        <div><h2>$180 difference flagged</h2><p>The invoice showed $1,200 and the bill showed $1,020. The check also flagged that the invoice listed three items and the bill listed one, so the team knew what to review before paying.</p></div>
-        <div><h2>$1,450 invoice matched</h2><p>The invoice details matched the bill in Zoho Books. With the match recorded in the same sheet, the team can focus on bills that need a closer look.</p></div>
+      <p className="project-page-intro">When a supplier invoice lands in OneDrive, the workflow checks its dates, items and totals against the bill in Zoho Books. Your bookkeeper can open a single list in Google Sheets to see what needs attention, then use the details tab to compare the figures.</p>
+      <section className="project-page-summary" aria-label="Invoice review results">
+        <div><h2>$180 difference flagged</h2><p>The supplier invoiced $1,200 for three items. Zoho showed $1,020 on a single line. The review sheet flagged the $180 difference and showed which items to check before payment.</p></div>
+        <div><h2>$1,450 invoice matched</h2><p>On the next invoice, all three items and the $1,450 total matched the Zoho bill. Both results appeared in the same list, so the bookkeeper could go straight to the discrepancy.</p></div>
       </section>
       <section className="project-page-diagram">
         <h2>Watch the invoice check</h2>
@@ -37,6 +44,6 @@ export default function ProjectPage({ project, onBack, onDiscuss }: { project: P
       {project.errorImage && <section className="project-page-diagram"><h2>Error monitoring and human review</h2><p>The portfolio design includes status checks, opt-out filtering, a handoff after two AI replies, and a separate Slack error-alert workflow. These describe the intended safeguards; production performance and complete enforcement have not been independently verified.</p><a href={project.errorImage} target="_blank" rel="noreferrer"><img src={project.errorImage} alt="Separate n8n error workflow connected to a Slack notification" loading="lazy" /><span>Open error workflow <ArrowUpRight size={18} /></span></a></section>}
       <aside className="project-page-scope"><h2>Project scope</h2><p>This is a personal demonstration using sample data. No client information is included, and no measured client revenue, conversion improvement, or time savings are claimed.</p></aside>
     </div>}
-    <footer className="project-page-contact"><div><span className="card-kicker">{project.caseStudy ? 'LESS ADMIN · CLEARER NEXT STEPS' : 'PROJECTS · COLLABORATIONS · ROLES'}</span><h2>{project.caseStudy === 'clearnest' ? 'Give every inquiry a clear next step.' : project.caseStudy === 'northline' ? 'Give your team more time to plan.' : project.caseStudy === 'lead-reactivation' ? 'Make time for the next conversation.' : 'Let’s talk about your next step.'}</h2></div><a className="primary-action" href="/contact/" onClick={event => followInternalLink(event, onDiscuss)}>Let’s talk <ArrowUpRight size={18} /></a></footer>
+    <footer className="project-page-contact"><div>{!project.caseStudy && <span className="card-kicker">PROJECTS · COLLABORATIONS · ROLES</span>}<h2>{project.caseStudy ? featuredContactQuestions[project.caseStudy] : 'Let’s talk about your next step.'}</h2></div><a className="primary-action" href="/contact/" onClick={event => followInternalLink(event, onDiscuss)}>Let’s talk <ArrowUpRight size={18} /></a></footer>
   </article>;
 }

@@ -39,6 +39,7 @@
 .booking-link {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 7px;
   margin: 0 0 18px;
   color: var(--theme-accent);

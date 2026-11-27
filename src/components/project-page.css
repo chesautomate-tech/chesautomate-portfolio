@@ -24,6 +24,10 @@
 .project-page .northline-case .full-canvas { border-color: rgba(var(--theme-accent-rgb), 0.188); background: var(--theme-background); }
 .project-page .northline-case .full-canvas > span { color: var(--theme-accent); background: var(--theme-surface); font-size: 14px; }
 .project-page .northline-cta { display: none; }
+@media (any-pointer: coarse), (max-width: 640px) {
+  .project-page .project-back,
+  .project-page figcaption a { min-height: 44px; }
+}
 @media(max-width: 1000px) { .project-page-summary { grid-template-columns: 1fr; } }
 @media(max-width: 640px) {
   .project-page-heading { padding-bottom: 22px; margin-bottom: 22px; }

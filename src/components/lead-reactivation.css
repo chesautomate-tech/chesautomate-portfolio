@@ -5,6 +5,14 @@
 .project-page .lead-intro h2 { font-size: clamp(30px,3vw,42px); line-height: 1.15; letter-spacing: -.035em; margin-bottom: 18px; }
 .lead-intro h2 em { color: var(--theme-accent); font-style: normal; }
 .lead-intro p { max-width: 70ch; }
+.lead-walkthrough { margin: 24px 0 0; }
+.lead-walkthrough iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; }
+.lead-walkthrough figcaption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; color: var(--theme-muted); font-size: 13px; }
+.lead-walkthrough figcaption a { display: inline-flex; align-items: center; gap: 4px; }
+@media (max-width: 640px) {
+  .lead-walkthrough { margin-inline: -16px; }
+  .lead-walkthrough figcaption { margin-inline: 16px; }
+}
 .lead-benefits { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; padding: 27px 0; margin-top: 5px; border-bottom: 1px solid #ffffff14; }
 .lead-benefits article + article { border-left: 1px solid #ffffff14; padding-left: 24px; }
 .lead-benefits svg { color: var(--theme-accent); margin-bottom: 12px; }

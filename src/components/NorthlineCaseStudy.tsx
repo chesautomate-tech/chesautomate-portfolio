@@ -10,23 +10,23 @@ import './northline.css';
 const flows = [
   {
     title: 'Save the booking request', role: '01 / Receive', image: intake,
-    description: 'Pipedrive sends the booking details. The workflow checks and saves the request before confirming it was received.',
-    benefit: 'There is a saved record of the work waiting to be done, even when several bookings arrive.',
+    description: 'When sales marks a deal as won in Pipedrive, the workflow saves the booking request before confirming receipt.',
+    benefit: 'Each saved request has a place in the queue while the planning record is prepared.',
   },
   {
     title: 'Prepare the event for the team', role: '02 / Create', image: processor,
-    description: 'Checks the dates, time zone and venue, then creates or reuses the customer records and their Airtable event.',
-    benefit: 'The event and customer details are connected. Repeat requests reuse the same event instead of creating another copy.',
+    description: 'The workflow checks the dates, time zone and venue, then links the client, contact and venue to the event in Airtable.',
+    benefit: 'A coordinator can open the event and find who to contact, where to go and when the event starts.',
   },
   {
     title: 'Help staff fix missing details', role: '03 / Review', image: retry,
     description: 'Slack tells staff what needs attention. They fix the details in Pipedrive and select Retry booking for another check.',
-    benefit: 'One incomplete booking can wait while others continue. The corrected booking must pass the checks before an event is created.',
+    benefit: 'A missing detail holds up only that booking. Staff can correct it while other events move on to planning.',
   },
   {
     title: 'Get approval before plans change', role: '04 / Update', image: amendments,
     description: 'Staff compare the current and proposed details in Slack. Approved changes are checked again before Airtable is updated.',
-    benefit: 'Only the latest request can be approved. Staff assignments and planning notes stay in place.',
+    benefit: 'Staff see which change they are approving. An updated guest count leaves their assignments and planning notes in place.',
   },
 ];
 
@@ -84,9 +84,9 @@ function SavingsExample() {
   const remainder = total % 60;
   return <div className="northline-value">
     <div>
-      <h3>Try your own numbers.</h3>
-      <p>Multiply your monthly bookings by the time you think you could save on each one.</p>
-      <p className="northline-fine-print">Hypothetical estimate only. Actual savings have not been measured. Setup, hosting and support costs are not included.</p>
+      <h3>How much time goes into booking handoffs?</h3>
+      <p>Enter your monthly booking volume and the minutes you expect to save by skipping manual entry.</p>
+      <p className="northline-fine-print">This is an estimate based on your inputs. A full cost comparison would also include setup, hosting and support.</p>
     </div>
     <div className="northline-calculator">
       <div className="northline-calculator-inputs">
@@ -106,10 +106,10 @@ export default function NorthlineCaseStudy() {
   return <div className="project-dialog-body northline-case">
     <section className="northline-intro" aria-labelledby="northline-outcome">
       <div className="northline-intro-copy">
-        <span className="detail-label">From confirmed sale to event plan</span>
-        <h2 id="northline-outcome">The booking is won.<br /><em>Your team is ready to plan.</em></h2>
-        <p>A confirmed sale becomes an event with the customer details in place. Staff spend less effort copying information and stay in control when plans change.</p>
-        <div className="northline-intro-meta"><span><ShieldCheck size={15} aria-hidden="true" /> Tested with sample bookings</span></div>
+        <span className="detail-label">Outcome</span>
+        <h2 id="northline-outcome">Sales confirms the booking.<br /><em>Planners get the event.</em></h2>
+        <p>When sales marks a deal as won in Pipedrive, planners can open the Airtable event and see when and where it takes place and who to contact. If the guest count changes, they approve the update on that same event.</p>
+        <div className="northline-intro-meta"><span><ShieldCheck size={15} aria-hidden="true" /> Demonstrated with sample bookings</span></div>
       </div>
       <figure className="northline-handoff" aria-label="A confirmed Pipedrive booking is checked by n8n and saved in Airtable. Staff review issues and changes in Slack.">
         <figcaption>The booking at a glance</figcaption>
@@ -123,19 +123,18 @@ export default function NorthlineCaseStudy() {
     </section>
 
     <section className="northline-section northline-business" aria-labelledby="northline-business-title">
-      <span className="detail-label">What the business gets</span>
-      <h2 id="northline-business-title">Less copying. Clearer bookings.</h2>
+      <span className="detail-label">For the event team</span>
+      <h2 id="northline-business-title">What happens when a booking needs attention?</h2>
       <div className="northline-benefits">
-        <article><Clock3 size={20} aria-hidden="true" /><h3>Start planning sooner</h3><p>Customer, contact and venue details arrive together, ready for the event team.</p></article>
-        <article><Layers3 size={20} aria-hidden="true" /><h3>Avoid duplicate bookings</h3><p>Repeated requests use the same event, keeping the team on one record.</p></article>
-        <article><ShieldCheck size={20} aria-hidden="true" /><h3>Keep control of changes</h3><p>Staff approve changes before the event is updated. Their planning notes stay intact.</p></article>
+        <article><Clock3 size={20} aria-hidden="true" /><h3>A booking is incomplete</h3><p>Staff receive a Slack message identifying the missing detail. Other bookings can move ahead while sales corrects it.</p></article>
+        <article><Layers3 size={20} aria-hidden="true" /><h3>The same booking arrives twice</h3><p>The workflow reuses the original event. Everyone keeps working from the same schedule and planning notes.</p></article>
+        <article><ShieldCheck size={20} aria-hidden="true" /><h3>Attendance changes</h3><p>Staff compare the old and new counts in Slack. Approval updates the count and preserves the team’s assignments and notes.</p></article>
       </div>
-      <p className="northline-fine-print">These outcomes were checked with sample bookings. Client time savings have not been measured.</p>
+      <p className="northline-fine-print">In the demo, two repeat requests reused the original event. An approved attendance change updated the count from 65 to 66 on the same record.</p>
     </section>
 
     <section className="northline-section northline-details" aria-labelledby="northline-details-title">
-      <h2 id="northline-details-title">Take a closer look</h2>
-      <p>Open any detail that interests you.</p>
+      <h2 id="northline-details-title">Follow a booking through the handoff</h2>
       <div className="northline-more">
         <details className="northline-extra">
           <summary><MessageSquare size={20} aria-hidden="true" /><span>Try a booking change example</span><ChevronDown size={18} aria-hidden="true" /></summary>
@@ -156,7 +155,6 @@ export default function NorthlineCaseStudy() {
         <details className="northline-extra">
           <summary><GitBranch size={20} aria-hidden="true" /><span>See the 4 connected workflows</span><ChevronDown size={18} aria-hidden="true" /></summary>
           <div className="northline-extra-content">
-            <p>Each step includes a short explanation and its original workflow diagram.</p>
             <div className="northline-flow-list">{flows.map(flow => <details className="northline-flow" key={flow.title}>
               <summary><span><small>{flow.role}</small><strong>{flow.title}</strong></span><ChevronDown size={19} aria-hidden="true" /></summary>
               <div className="northline-flow-content">
@@ -180,7 +178,7 @@ export default function NorthlineCaseStudy() {
           <summary><Database size={20} aria-hidden="true" /><span>Which tools make it work?</span><ChevronDown size={18} aria-hidden="true" /></summary>
           <div className="northline-extra-content">
             <dl className="northline-tools">{stack.map(([name, purpose]) => <div key={name}><dt>{name}</dt><dd>{purpose}</dd></div>)}</dl>
-            <div className="northline-database"><h3>Why a database?</h3><p>It acts as the work log: what is waiting, what is finished and which change was approved. This project uses Supabase to host a Postgres database.</p><p>A business without one would need setup, access controls, backups and running costs included. Staff would still use Pipedrive, Airtable and Slack.</p></div>
+            <div className="northline-database"><h3>How does the workflow keep track?</h3><p>A Postgres database hosted on Supabase records which bookings are waiting, which are complete and which changes staff approved. Sales and operations keep using Pipedrive, Airtable and Slack.</p></div>
           </div>
         </details>
 
@@ -191,7 +189,7 @@ export default function NorthlineCaseStudy() {
 
         <details className="northline-extra">
           <summary><ShieldCheck size={20} aria-hidden="true" /><span>What does this demo cover?</span><ChevronDown size={18} aria-hidden="true" /></summary>
-          <div className="northline-extra-content"><p>A personal project for a fictional event company, using sample data and Chicago event times. It covers booking setup and approved changes. Payments, invoicing, staffing, cancellations and sending changes back to Pipedrive are outside this build. It has not been deployed for a client.</p></div>
+          <div className="northline-extra-content"><p>Northline is a fictional event company in this portfolio demonstration. The walkthrough follows a confirmed sale into the planning team’s workspace, shows how the team corrects missing details, and traces an approved change back to the same event.</p></div>
         </details>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Award, Bot, BriefcaseBusiness, CalendarDays, Check, ChevronRight, CircleUserRound, Copy, ExternalLink,
   FolderKanban, Home, Layers3, Linkedin, Mail, MapPin, Menu, MessageCircle, Network,
@@ -11,7 +11,8 @@ import { followInternalLink } from '@/lib/navigation';
 import FeaturedCaseStudies from '@/components/FeaturedCaseStudies';
 import { ToolDock, type ToolDockItem } from '@/components/ui/ToolDock';
 import { Platform, Project, projects } from '@/data/projects';
-import profile from '@/assets/chester-profile-professional.png';
+import profile from '@/assets/chester-profile-professional-480.webp';
+import smallProfile from '@/assets/chester-profile-professional-144.webp';
 import n8nLogo from '@/assets/logos/n8n.png';
 import makeLogo from '@/assets/logos/make.png';
 import zapierLogo from '@/assets/logos/zapier.jpg';
@@ -99,9 +100,22 @@ export default function Index({ initialPath = '/' }: { initialPath?: string }) {
   const [path, setPath] = useState(initialPath);
   const { view, project: routeProject, notFound } = resolveRoute(path);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuToggle = useRef<HTMLButtonElement>(null);
   const [selectedCertificate, setSelectedCertificate] = useState<(typeof certificates)[number] | null>(null);
   const [emailDialogOpen, setEmailDialogOpen] = useState(false);
+  const dialogOpener = useRef<HTMLButtonElement | null>(null);
   const [platform, setPlatform] = useState<'All' | Platform>('All');
+
+  useEffect(() => {
+    if (!menuOpen || emailDialogOpen || selectedCertificate) return;
+    const dismissMenu = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented || !menuToggle.current?.getClientRects().length) return;
+      setMenuOpen(false);
+      menuToggle.current.focus();
+    };
+    document.addEventListener('keydown', dismissMenu);
+    return () => document.removeEventListener('keydown', dismissMenu);
+  }, [menuOpen, emailDialogOpen, selectedCertificate]);
 
   useEffect(() => {
     const syncLocation = () => {
@@ -137,6 +151,12 @@ export default function Index({ initialPath = '/' }: { initialPath?: string }) {
   };
   const navigate = (next: View) => navigateTo(viewPath(next));
   const openProject = (project: Project) => navigateTo(projectPath(project));
+  const restoreDialogFocus = (event: Event) => {
+    if (dialogOpener.current?.isConnected) {
+      event.preventDefault();
+      dialogOpener.current.focus({ preventScroll: true });
+    }
+  };
 
   const filteredProjects = useMemo(
     () => platform === 'All' ? projects : projects.filter(project => project.platform === platform),
@@ -148,19 +168,22 @@ export default function Index({ initialPath = '/' }: { initialPath?: string }) {
       <a className="dashboard-skip" href="#dashboard-main">Skip to content</a>
       <aside className={`profile-sidebar ${menuOpen ? 'is-open' : ''}`}>
         <div className="profile-block">
-          <img className="profile-photo" src={profile} alt="Chester Wapanio" />
+          <img className="profile-photo" src={profile} srcSet={`${smallProfile} 144w, ${profile} 480w`} sizes="(max-width: 1200px) 48px, (min-width: 1600px) 159px, 132px" alt="Chester Wapanio" />
           <div><p className="profile-name">Chester Wapanio</p><p>CRM & AI Automation Specialist</p></div>
-          <button className="mobile-menu-button" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
+          <button ref={menuToggle} className="mobile-menu-button" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-controls="portfolio-navigation" aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
         </div>
         <div className="profile-location"><MapPin size={16} /> Bohol, Philippines · Remote</div>
         <div className="profile-socials" aria-label="Professional profiles">
-          <button type="button" onClick={() => setEmailDialogOpen(true)} aria-label="Email Chester"><Mail /></button>
+          <button type="button" aria-label="Email Chester" aria-haspopup="dialog" onClick={event => {
+            dialogOpener.current = event.currentTarget;
+            setEmailDialogOpen(true);
+          }}><Mail /></button>
           <a href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Message Chester on WhatsApp"><MessageCircle /></a>
           <a href="https://www.linkedin.com/in/chester-wapanio-79130138b" target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><Linkedin /></a>
           <a href="https://www.onlinejobs.ph/jobseekers/info/3858644" target="_blank" rel="noreferrer" aria-label="OnlineJobs profile"><BriefcaseBusiness /></a>
         </div>
         <div className="sidebar-rule" />
-        <nav className="sidebar-nav" aria-label="Portfolio sections">
+        <nav id="portfolio-navigation" className="sidebar-nav" aria-label="Portfolio sections">
           {navigation.map(item => { const Icon = item.icon; return <a key={item.id} href={viewPath(item.id)} className={view === item.id ? 'active' : ''} aria-current={view === item.id && !notFound ? 'page' : undefined} onClick={event => followInternalLink(event, () => navigate(item.id))}><Icon /><span>{item.label}</span></a>; })}
         </nav>
         <p className="sidebar-foot">© 2026 Chester Wapanio</p>
@@ -172,16 +195,19 @@ export default function Index({ initialPath = '/' }: { initialPath?: string }) {
         {view === 'projects' && <ProjectsView platform={platform} setPlatform={setPlatform} projects={filteredProjects} onProject={openProject} />}
         {view === 'experience' && <ExperienceView navigate={navigate} />}
         {view === 'services' && <ServicesView navigate={navigate} />}
-        {view === 'credentials' && <CredentialsView onCertificate={setSelectedCertificate} />}
+        {view === 'credentials' && <CredentialsView onCertificate={(certificate, opener) => {
+          dialogOpener.current = opener;
+          setSelectedCertificate(certificate);
+        }} />}
         {view === 'about' && <AboutView navigate={navigate} />}
         {view === 'contact' && <ContactView />}
         </>}
       </main>
 
       <Dialog open={!!selectedCertificate} onOpenChange={(open) => { if (!open) setSelectedCertificate(null); }}>
-        <DialogContent className="dashboard-certificate-dialog">{selectedCertificate && <><DialogTitle>{selectedCertificate.title}</DialogTitle><DialogDescription>{selectedCertificate.platform} · Training certificate</DialogDescription><img src={selectedCertificate.image} alt={`${selectedCertificate.title} certificate`} /><a href={selectedCertificate.image} target="_blank" rel="noreferrer">Open full-resolution certificate <ExternalLink size={15} /></a></>}</DialogContent>
+        <DialogContent className="dashboard-certificate-dialog" onCloseAutoFocus={restoreDialogFocus}>{selectedCertificate && <><DialogTitle>{selectedCertificate.title}</DialogTitle><DialogDescription>{selectedCertificate.platform} · Training certificate</DialogDescription><img src={selectedCertificate.image} alt={`${selectedCertificate.title} certificate`} /><a href={selectedCertificate.image} target="_blank" rel="noreferrer">Open full-resolution certificate <ExternalLink size={15} /></a></>}</DialogContent>
       </Dialog>
-      <EmailDialog open={emailDialogOpen} onOpenChange={setEmailDialogOpen} />
+      <EmailDialog open={emailDialogOpen} onOpenChange={setEmailDialogOpen} onCloseAutoFocus={restoreDialogFocus} />
     </div>
   );
 }
@@ -194,8 +220,8 @@ function HomeView({ navigate, onProject }: { navigate: (view: View) => void; onP
   const featuredProjects = projects.filter(project => project.featured);
   return <div className="view-shell home-view">
     <section className="home-intro"><div className="intro-copy"><span className="availability-badge"><i /> Open to freelance and team opportunities</span><span className="eyebrow">CRM · AUTOMATION · AI</span><h1>Automation systems that keep <span>leads moving.</span></h1><p>I connect your tools, organize your leads, and automate the follow-up—so your business has fewer repetitive steps and a clearer customer journey.</p><div className="hero-actions"><a className="primary-action" href="/projects/" onClick={event => followInternalLink(event, () => navigate('projects'))}>Explore projects</a><a className="secondary-action" href="/contact/" onClick={event => followInternalLink(event, () => navigate('contact'))}>Discuss your workflow</a></div></div><aside className="hero-proof" aria-label="Portfolio summary"><span className="card-kicker">PORTFOLIO AT A GLANCE</span><h3>Built to show the work.</h3><div className="proof-stats"><div><strong>{projects.length}</strong><span>Workflow demos</span></div><div><strong>4</strong><span>Platforms</span></div><div><strong>5</strong><span>Credentials</span></div></div><p>Hands-on automation projects built with sample data and clear workflow logic.</p></aside></section>
-    <FeaturedCaseStudies projects={featuredProjects} onProject={onProject} />
     <section className="tool-rail" aria-label="Automation platforms"><div className="tool-rail-label"><span>CORE TOOLKIT</span><strong>Platforms I build with</strong></div><div className="tool-rail-marquee"><div className="tool-rail-track">{[...platforms, ...platforms, ...platforms].map((item, index) => <div className={`tool-logo ${item.className}`} key={`${item.name}-${index}`} aria-hidden={index >= platforms.length}><img src={item.logo} alt={index < platforms.length ? item.name : ''} /></div>)}</div></div></section>
+    <FeaturedCaseStudies projects={featuredProjects} onProject={onProject} />
     <section className="supporting-tools" aria-labelledby="supporting-tools-title">
       <div className="supporting-tools-copy">
         <span>CONNECTED ECOSYSTEM</span>
@@ -256,8 +282,8 @@ function ServicesView({ navigate }: { navigate: (view: View) => void }) {
   return <div className="view-shell"><PageHeading eyebrow="SERVICES" title="Your tools, working as one." text="Practical automation for the parts of your day that should not need another manual step." /><div className="service-dashboard-grid">{services.map((service, index) => { const Icon = service.icon; return <article className="service-dashboard-card" key={service.title}><div><span className="service-icon"><Icon /></span><small>0{index + 1}</small></div><h3>{service.title}</h3><p>{service.text}</p></article>; })}</div><div className="wide-cta"><div><span>HAVE A PROCESS IN MIND?</span><h3>Let’s find the repetitive steps worth removing.</h3></div><button type="button" className="primary-action" onClick={() => navigate('contact')}>Start a conversation</button></div></div>;
 }
 
-function CredentialsView({ onCertificate }: { onCertificate: (certificate: (typeof certificates)[number]) => void }) {
-  return <div className="view-shell"><PageHeading eyebrow="CREDENTIALS" title="Learning turned into practice." text="Training in the platforms and skills behind my automation work." /><div className="credentials-grid">{certificates.map(certificate => <button className="credential-card" type="button" key={certificate.title} onClick={() => onCertificate(certificate)}><div className="credential-image"><img src={certificate.image} alt={`${certificate.title} certificate`} loading="lazy" /></div><div><span>{certificate.platform}</span><h3>{certificate.title}</h3><small>View certificate <ExternalLink /></small></div></button>)}</div></div>;
+function CredentialsView({ onCertificate }: { onCertificate: (certificate: (typeof certificates)[number], opener: HTMLButtonElement) => void }) {
+  return <div className="view-shell"><PageHeading eyebrow="CREDENTIALS" title="Learning turned into practice." text="Training in the platforms and skills behind my automation work." /><div className="credentials-grid">{certificates.map(certificate => <button className="credential-card" type="button" aria-haspopup="dialog" key={certificate.title} onClick={event => onCertificate(certificate, event.currentTarget)}><div className="credential-image"><img src={certificate.image} alt={`${certificate.title} certificate`} loading="lazy" /></div><div><span>{certificate.platform}</span><h3>{certificate.title}</h3><small>View certificate <ExternalLink /></small></div></button>)}</div></div>;
 }
 
 function AboutView({ navigate }: { navigate: (view: View) => void }) {
@@ -285,7 +311,7 @@ function ContactView() {
   );
 }
 
-function EmailDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+function EmailDialog({ open, onOpenChange, onCloseAutoFocus }: { open: boolean; onOpenChange: (open: boolean) => void; onCloseAutoFocus: (event: Event) => void }) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -298,7 +324,7 @@ function EmailDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (ope
   };
 
   return <Dialog open={open} onOpenChange={onOpenChange}>
-    <DialogContent className="email-dialog">
+    <DialogContent className="email-dialog" onCloseAutoFocus={onCloseAutoFocus}>
       <DialogTitle>Choose how to email me</DialogTitle>
       <DialogDescription>Open a web email service or copy the address to use anywhere.</DialogDescription>
       <div className="email-address"><Mail size={18} /><span>{emailAddress}</span></div>

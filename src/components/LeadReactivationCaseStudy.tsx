@@ -3,45 +3,43 @@ import type { Project } from '@/data/projects';
 import './lead-reactivation.css';
 
 const benefits = [
-  { icon: Mail, title: 'Less follow-up to do by hand', text: 'Scheduled emails check in with past contacts, so the team spends less effort writing each first message.' },
-  { icon: MessageSquare, title: 'See which replies need attention', text: 'AI helps sort interest, questions and declines, giving the team a clearer starting point for follow-up.' },
-  { icon: Users, title: 'Keep people in the conversation', text: 'Customer records are updated as replies arrive. After 2 AI replies, the design hands the conversation to a person.' },
+  { icon: Mail, title: 'A first follow-up, already sent', text: 'The team can see when someone was contacted and read the check-in on their HubSpot record.' },
+  { icon: MessageSquare, title: 'Interest the team can act on', text: 'An interested reply marks the lead as Qualified. A question gets a response in the same Gmail thread, and a decline updates the lead’s status.' },
+  { icon: Users, title: 'A person picks up the next reply', text: 'If the lead writes back after two automated replies, staff get the latest message and a link to the contact so they can take over.' },
 ];
 
 export default function LeadReactivationCaseStudy({ project }: { project: Project }) {
   return <div className="lead-case">
     <section className="lead-intro" aria-labelledby="lead-outcome">
-      <span className="card-kicker">FOLLOW UP WITH PEOPLE WHO WENT QUIET</span>
-      <h2 id="lead-outcome">Past inquiries.<br /><em>A chance to reconnect.</em></h2>
-      <p>People ask about a service, then stop replying. This workflow checks in by email, helps handle the first replies and keeps the sales team’s contact records up to date.</p>
+      <h2 id="lead-outcome">“We’re ready to move forward now.”</h2>
+      <p>Daniel Reyes had put his inquiry on hold the month before. When the company checked back in, he replied that he was ready to move forward. HubSpot shows his status as Qualified. In Gmail, a salesperson can read Daniel’s reply and continue the conversation where he left off.</p>
+      {project.loomId && <figure className="lead-walkthrough">
+        <iframe src={`https://www.loom.com/embed/${project.loomId}?hideEmbedTopBar=true`} title="Lead reactivation walkthrough with Daniel Reyes" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+        <figcaption>Recorded demonstration · 4 min <a href={`https://www.loom.com/share/${project.loomId}`} target="_blank" rel="noreferrer">Open in Loom <ArrowUpRight size={15} aria-hidden="true" /></a></figcaption>
+      </figure>}
     </section>
     <section className="lead-benefits" aria-label="How this helps the business">
       {benefits.map(({ icon: Icon, title, text }) => <article key={title}><Icon size={22} aria-hidden="true" /><h3>{title}</h3><p>{text}</p></article>)}
     </section>
-    <p className="lead-note">Built with sample contacts. Sales results and time savings have not been measured.</p>
 
     <section className="lead-details" aria-labelledby="lead-details-title">
-      <h2 id="lead-details-title">Want a closer look?</h2>
-      <p>Open a section for the steps, tools or original workflow.</p>
+      <h2 id="lead-details-title">How the team handles follow-up</h2>
       <details>
-        <summary><span>01</span><h3>Send a check-in and handle the reply</h3><ChevronDown size={19} aria-hidden="true" /></summary>
+        <summary><h3>From a quiet inquiry to a sales follow-up</h3><ChevronDown size={19} aria-hidden="true" /></summary>
         <div className="lead-detail-content">
-          <p>The intended flow:</p>
           <ol className="lead-steps">
-            <li>Find past contacts in HubSpot and check whether they should receive a follow-up.</li>
-            <li>Use AI to draft a personal check-in, send it through Gmail and record that it was sent.</li>
-            <li>Read incoming replies and sort them into interest, questions, declines or unclear responses.</li>
-            <li>Send the next reply, update the contact’s record and hand over to a person after 2 AI replies.</li>
+            <li>Look for contacts whose last activity was more than 30 days ago. Check their email, opt-out and reactivation status before sending.</li>
+            <li>Send a personal check-in through Gmail and log the outgoing email on the contact’s HubSpot record.</li>
+            <li>Read the reply in context. Record renewed interest, answer a question, acknowledge a decline or ask for clarification. A request to stop sets the opt-out.</li>
+            <li>When a lead writes again after two automated replies, alert the team by email and Slack with the latest message and contact link.</li>
           </ol>
-          <p><strong>Why it helps:</strong> The team has a repeatable way to revisit past inquiries and pick up conversations with the details already recorded.</p>
           <a className="lead-diagram" href={project.image} target="_blank" rel="noreferrer"><img src={project.image} alt="Lead follow-up workflow showing scheduled emails, incoming replies, contact updates and staff notifications" loading="lazy" /><span>Open the full workflow <ArrowUpRight size={17} aria-hidden="true" /></span></a>
         </div>
       </details>
       {project.errorImage && <details>
-        <summary><span>02</span><h3>Tell the team when something fails</h3><ChevronDown size={19} aria-hidden="true" /></summary>
+        <summary><h3>How staff find out if a run fails</h3><ChevronDown size={19} aria-hidden="true" /></summary>
         <div className="lead-detail-content">
-          <p>A separate workflow is designed to send a Slack alert if a run fails, giving the team a place to start checking the problem.</p>
-          <p><strong>Why it helps:</strong> Staff can investigate interrupted follow-up instead of relying on someone to spot it manually. The alert flags a problem; it does not repair it.</p>
+          <p>A separate workflow is designed to alert staff in Slack if a run fails. The team can check which step stopped and decide whether a contact still needs a follow-up.</p>
           <a className="lead-diagram" href={project.errorImage} target="_blank" rel="noreferrer"><img src={project.errorImage} alt="Error notification workflow sending an n8n failure alert to Slack" loading="lazy" /><span>Open the alert workflow <ArrowUpRight size={17} aria-hidden="true" /></span></a>
         </div>
       </details>}
@@ -57,7 +55,7 @@ export default function LeadReactivationCaseStudy({ project }: { project: Projec
       </details>
       <details>
         <summary><h3>What does this demo show?</h3><ChevronDown size={19} aria-hidden="true" /></summary>
-        <div className="lead-detail-content"><p>This personal project shows the design for email follow-up and reply handling. It uses sample contacts, not client data.</p><p>Before client use, check that stop requests prevent further emails, repeat runs do not send duplicates, the 2-reply handoff works, and failure alerts reach staff. The complete process has not been independently verified in a live system.</p></div>
+        <div className="lead-detail-content"><p>The recording shows Daniel’s check-in in Gmail, his Email Sent status in HubSpot, and his exchange with the company in the original email thread. The staff alert at the end comes from a separate handoff run.</p></div>
       </details>
     </section>
   </div>;
