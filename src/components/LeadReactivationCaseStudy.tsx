@@ -12,10 +12,10 @@ export default function LeadReactivationCaseStudy({ project }: { project: Projec
   return <div className="lead-case">
     <section className="lead-intro" aria-labelledby="lead-outcome">
       <h2 id="lead-outcome">“We’re ready to move forward now.”</h2>
-      <p>Daniel Reyes had put his inquiry on hold the month before. When the company checked back in, he replied that he was ready to move forward. HubSpot shows his status as Qualified. In Gmail, a salesperson can read Daniel’s reply and continue the conversation where he left off.</p>
+      <p>Daniel Reyes had put his inquiry on hold. When the company checked back in, he replied that he was ready to move forward. The CRM marked him as Qualified, and a salesperson could pick up the same email thread where he left off.</p>
       {project.loomId && <figure className="lead-walkthrough">
         <iframe src={`https://www.loom.com/embed/${project.loomId}?hideEmbedTopBar=true`} title="Lead reactivation walkthrough with Daniel Reyes" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
-        <figcaption>Recorded demonstration · 4 min <a href={`https://www.loom.com/share/${project.loomId}`} target="_blank" rel="noreferrer">Open in Loom <ArrowUpRight size={15} aria-hidden="true" /></a></figcaption>
+        <figcaption>Recorded walkthrough · 4 min<a href={`https://www.loom.com/share/${project.loomId}`} target="_blank" rel="noreferrer">Open in Loom <ArrowUpRight size={15} aria-hidden="true" /></a></figcaption>
       </figure>}
     </section>
     <section className="lead-benefits" aria-label="How this helps the business">
@@ -54,7 +54,7 @@ export default function LeadReactivationCaseStudy({ project }: { project: Projec
         ].map(([name, purpose]) => <div key={name}><dt>{name}</dt><dd>{purpose}</dd></div>)}</dl></div>
       </details>
       <details>
-        <summary><h3>What does this demo show?</h3><ChevronDown size={19} aria-hidden="true" /></summary>
+        <summary><h3>What does the recording show?</h3><ChevronDown size={19} aria-hidden="true" /></summary>
         <div className="lead-detail-content"><p>The recording shows Daniel’s check-in in Gmail, his Email Sent status in HubSpot, and his exchange with the company in the original email thread. The staff alert at the end comes from a separate handoff run.</p></div>
       </details>
     </section>

@@ -1,0 +1,19 @@
+/* November 30 copy refresh: hero results list, outcome-led service cards, "How I work" steps and the Experience insight. */
+.proof-results { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.proof-results li { display: flex; align-items: flex-start; gap: 8px; color: var(--theme-muted); font-size: .78rem; line-height: 1.4; }
+.proof-results svg { flex: none; width: 14px; height: 14px; margin-top: 2px; color: var(--theme-accent); }
+@media (max-width: 1200px) { .home-view .proof-results { display: none; } }
+
+.service-dashboard-card .service-kind { display: block; margin: 20px 0 0; color: var(--theme-accent-soft); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.service-dashboard-card .service-kind + h3 { margin-top: 6px; }
+.service-proof { display: inline-flex; align-items: center; gap: 4px; margin-top: 14px; color: var(--theme-accent); font-size: .82rem; font-weight: 700; text-decoration: none; }
+.service-proof:hover, .service-proof:focus-visible { text-decoration: underline; }
+
+.about-steps { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: about-step; }
+.about-steps li { position: relative; padding-left: 44px; color: var(--theme-muted); font-size: .92rem; line-height: 1.6; counter-increment: about-step; }
+.about-steps li::before { content: counter(about-step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid rgba(var(--theme-accent-rgb), .18); border-radius: 50%; background: rgba(var(--theme-accent-rgb), .13); color: var(--theme-accent); font-size: .8rem; font-weight: 700; }
+.about-steps strong { display: block; margin-bottom: 2px; color: var(--theme-text); font-size: 1rem; }
+.about-copy .about-closing { margin: 18px 0 0; }
+
+.experience-insight { max-width: 72ch; margin: 18px 0 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--theme-accent); color: var(--theme-text); font-size: 1rem; line-height: 1.6; }
+.experience-insight strong { color: var(--theme-accent-soft); }

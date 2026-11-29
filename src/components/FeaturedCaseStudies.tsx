@@ -32,11 +32,11 @@ export default function FeaturedCaseStudies({ projects, onProject }: { projects:
       </>}
       <article id="featured-case-slide" className={videoId ? 'featured-showcase-slide featured-slide-with-video' : 'featured-showcase-slide'} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${projects.length}: ${project.title}`}>
         <div className="featured-showcase-copy">
-          <span className="featured-showcase-platform">{project.caseStudy === 'clearnest' ? 'Vapi + n8n' : project.platform} · Personal project</span>
+          <span className="featured-showcase-platform">{project.caseStudy === 'clearnest' ? 'Vapi + n8n' : project.platform} · Independent build</span>
           <h3>{project.title}</h3>
           <p>{project.description}</p>
           <dl className="featured-outcome">
-            <dt>Outcome</dt>
+            <dt>What you get</dt>
             <dd>{project.outcome}</dd>
           </dl>
           <a className="featured-showcase-open" href={projectPath(project)} onClick={event => followInternalLink(event, () => onProject(project))}>View case study <ChevronRight size={16} aria-hidden="true" /></a>

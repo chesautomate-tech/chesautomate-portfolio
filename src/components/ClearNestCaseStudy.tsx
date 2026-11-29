@@ -55,8 +55,8 @@ export default function ClearNestCaseStudy() {
     <section className="clearnest-intro" aria-labelledby="clearnest-outcome">
       <div className="clearnest-intro-copy">
         <span className="card-kicker">OUTCOME</span>
-        <h2 id="clearnest-outcome">A time to call back.<br /><em>The request in hand.</em></h2>
-        <p>When the owner is busy, Alex can agree on a callback time with the caller or take a message. The owner gets an email with the number and the cleaning request, ready for a conversation about the job.</p>
+        <h2 id="clearnest-outcome">Callback booked.<br /><em>Details in the owner’s inbox.</em></h2>
+        <p>When the owner can’t pick up, Alex agrees on a callback time or takes a message. The owner gets an email with the number and the cleaning request, ready to talk price and book the job.</p>
         <p className="clearnest-callback"><Phone size={18} aria-hidden="true" /><span>A <strong>callback</strong> is a phone call from the owner to discuss the cleaning job and price.</span></p>
       </div>
       <figure className="clearnest-video" aria-label="ClearNest video demonstration">
@@ -104,7 +104,7 @@ export default function ClearNestCaseStudy() {
         ['Gmail', 'Sends the owner the details for follow-up.'],
       ].map(([tool, purpose]) => <div key={tool}><dt>{tool}</dt><dd>{purpose}</dd></div>)}</dl>
     </div></details>
-    <details className="clearnest-extra"><summary><Phone size={20} aria-hidden="true" /><span>What does this demo cover?</span><ChevronDown size={17} aria-hidden="true" /></summary><div><p>Alex handled callbacks and messages in browser calls. The owner decides the cleaning date and price. Before a client launch, the remaining checks cover real phone calls, access controls and two people choosing the same time.</p></div></details>
+    <details className="clearnest-extra"><summary><Phone size={20} aria-hidden="true" /><span>What would change for a real launch?</span><ChevronDown size={17} aria-hidden="true" /></summary><div><p>Alex handled callbacks and messages in browser calls. The owner decides the cleaning date and price. Before a client launch, the remaining checks cover real phone calls, access controls and two people choosing the same time.</p></div></details>
     </div>
   </div>;
 }

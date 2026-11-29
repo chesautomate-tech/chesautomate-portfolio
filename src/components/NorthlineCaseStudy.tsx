@@ -107,9 +107,9 @@ export default function NorthlineCaseStudy() {
     <section className="northline-intro" aria-labelledby="northline-outcome">
       <div className="northline-intro-copy">
         <span className="detail-label">Outcome</span>
-        <h2 id="northline-outcome">Sales confirms the booking.<br /><em>Planners get the event.</em></h2>
+        <h2 id="northline-outcome">Sales wins the deal.<br /><em>Planning starts right away.</em></h2>
         <p>When sales marks a deal as won in Pipedrive, planners can open the Airtable event and see when and where it takes place and who to contact. If the guest count changes, they approve the update on that same event.</p>
-        <div className="northline-intro-meta"><span><ShieldCheck size={15} aria-hidden="true" /> Demonstrated with sample bookings</span></div>
+        <div className="northline-intro-meta"><span><ShieldCheck size={15} aria-hidden="true" /> 8 test scenarios passed</span></div>
       </div>
       <figure className="northline-handoff" aria-label="A confirmed Pipedrive booking is checked by n8n and saved in Airtable. Staff review issues and changes in Slack.">
         <figcaption>The booking at a glance</figcaption>
@@ -130,7 +130,7 @@ export default function NorthlineCaseStudy() {
         <article><Layers3 size={20} aria-hidden="true" /><h3>The same booking arrives twice</h3><p>The workflow reuses the original event. Everyone keeps working from the same schedule and planning notes.</p></article>
         <article><ShieldCheck size={20} aria-hidden="true" /><h3>Attendance changes</h3><p>Staff compare the old and new counts in Slack. Approval updates the count and preserves the team’s assignments and notes.</p></article>
       </div>
-      <p className="northline-fine-print">In the demo, two repeat requests reused the original event. An approved attendance change updated the count from 65 to 66 on the same record.</p>
+      <p className="northline-fine-print">In testing, two repeat requests reused the original event. An approved attendance change updated the count from 65 to 66 on the same record.</p>
     </section>
 
     <section className="northline-section northline-details" aria-labelledby="northline-details-title">
@@ -188,8 +188,8 @@ export default function NorthlineCaseStudy() {
         </details>
 
         <details className="northline-extra">
-          <summary><ShieldCheck size={20} aria-hidden="true" /><span>What does this demo cover?</span><ChevronDown size={18} aria-hidden="true" /></summary>
-          <div className="northline-extra-content"><p>Northline is a fictional event company in this portfolio demonstration. The walkthrough follows a confirmed sale into the planning team’s workspace, shows how the team corrects missing details, and traces an approved change back to the same event.</p></div>
+          <summary><ShieldCheck size={20} aria-hidden="true" /><span>About this project</span><ChevronDown size={18} aria-hidden="true" /></summary>
+          <div className="northline-extra-content"><p>Northline is a fictional event company I created for this project. The walkthrough follows a confirmed sale into the planning team’s workspace, shows how the team corrects missing details, and traces an approved change back to the same event.</p></div>
         </details>
       </div>
     </section>
