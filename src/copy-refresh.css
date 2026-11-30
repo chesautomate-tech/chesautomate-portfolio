@@ -1,8 +1,8 @@
 /* November 30 copy refresh: hero results list, outcome-led service cards, "How I work" steps and the Experience insight. */
-.proof-results { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
-.proof-results li { display: flex; align-items: flex-start; gap: 8px; color: var(--theme-muted); font-size: .78rem; line-height: 1.4; }
-.proof-results svg { flex: none; width: 14px; height: 14px; margin-top: 2px; color: var(--theme-accent); }
-@media (max-width: 1200px) { .home-view .proof-results { display: none; } }
+.proof-results { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.proof-results li { display: flex; align-items: flex-start; gap: 8px; color: var(--theme-text); font-size: .84rem; line-height: 1.45; }
+.proof-results svg { flex: none; width: 15px; height: 15px; margin-top: 2px; color: var(--theme-accent); }
+@media (min-width: 781px) and (max-width: 1200px) { .home-view .proof-results { grid-template-columns: 1fr 1fr; column-gap: 20px; } }
 
 .service-dashboard-card .service-kind { display: block; margin: 20px 0 0; color: var(--theme-accent-soft); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .service-dashboard-card .service-kind + h3 { margin-top: 6px; }
