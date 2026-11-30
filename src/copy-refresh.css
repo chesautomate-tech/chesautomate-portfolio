@@ -6,7 +6,8 @@
 
 .service-dashboard-card .service-kind { display: block; margin: 20px 0 0; color: var(--theme-accent-soft); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .service-dashboard-card .service-kind + h3 { margin-top: 6px; }
-.service-proof { display: inline-flex; align-items: center; gap: 4px; margin-top: 14px; color: var(--theme-accent); font-size: .82rem; font-weight: 700; text-decoration: none; }
+/* 44px tap area (Apple's minimum touch target). The margins keep the text and card exactly where they were. */
+.service-proof { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: 5px 0 -9px; color: var(--theme-accent); font-size: .82rem; font-weight: 700; text-decoration: none; }
 .service-proof:hover, .service-proof:focus-visible { text-decoration: underline; }
 
 .about-steps { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: about-step; }
