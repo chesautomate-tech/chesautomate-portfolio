@@ -195,6 +195,16 @@
 .dashboard-project-card{display:block;text-decoration:none}
 .featured-showcase a:focus-visible{outline:2px solid var(--theme-accent);outline-offset:3px}
 
+/* The same seams showed as a light stripe across the Services cards, so the other glass cards skip the blur too.
+   They sit on a nearly flat background, so the blur added nothing visible. */
+.bento-card,
+.dashboard-project-card,
+.service-dashboard-card,
+.credential-card,
+.skills-panel {
+  backdrop-filter: none;
+}
+
 /* Avoid blur seams as contact cards move over the page background. */
 .contact-grid > a,
 .contact-grid > button {
