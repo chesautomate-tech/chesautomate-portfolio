@@ -1,0 +1,94 @@
+/* Teal cards with a color per item (November 30): Services, Projects, Experience, Credentials and About.
+   Home keeps its own look. Each platform keeps one color everywhere: n8n rose, Make lavender, Zapier copper,
+   GoHighLevel sky and AI skills sage. Links and main buttons stay copper.
+   The glow is a background gradient rather than a blur filter, so the 22 project cards stay cheap to draw. */
+.portfolio-app {
+  --tone-copper: 189, 136, 89;
+  --tone-sky: 127, 170, 214;
+  --tone-sand: 216, 178, 110;
+  --tone-sage: 143, 179, 138;
+  --tone-lavender: 165, 143, 201;
+  --tone-rose: 201, 132, 121;
+}
+
+/* Card surface: deep teal with a soft glow in the card's color. */
+.services-view .service-dashboard-card,
+.experience-view .experience-engagement,
+.experience-view .experience-work-card,
+.about-view .about-panel,
+.about-view .skills-panel {
+  --tone: var(--tone-copper);
+  border-color: rgba(var(--theme-depth-rgb), .6);
+  background:
+    radial-gradient(circle 170px at calc(100% - 12px) 12px, rgba(var(--tone), .2), rgba(var(--tone), .07) 55%, transparent),
+    linear-gradient(150deg, rgba(var(--theme-depth-rgb), .5), rgba(13, 37, 42, .88) 62%);
+}
+
+/* Cards with a picture glow from the bottom corner, behind their text. */
+.projects-view .dashboard-project-card,
+.credentials-view .credential-card {
+  --tone: var(--tone-copper);
+  border-color: rgba(var(--theme-depth-rgb), .6);
+  background:
+    radial-gradient(circle 170px at calc(100% - 12px) calc(100% - 12px), rgba(var(--tone), .2), rgba(var(--tone), .07) 55%, transparent),
+    linear-gradient(150deg, rgba(var(--theme-depth-rgb), .5), rgba(13, 37, 42, .88) 62%);
+}
+.projects-view .dashboard-project-card:hover,
+.credentials-view .credential-card:hover { border-color: rgba(var(--tone), .65); }
+
+/* Defaults for small parts that pick their own color. */
+.project-filters button { --tone: var(--tone-copper); }
+.about-view .about-steps li { --tone: var(--tone-copper); }
+.experience-view .experience-stack span { --tone: var(--tone-sky); }
+.about-view .skills-panel > div span { --tone: var(--tone-copper); }
+
+/* Items in a row take the next color: copper, sky, sand, sage, lavender, rose. */
+.services-view .service-dashboard-card:nth-child(6n+2),
+.experience-view .experience-work-card:nth-child(6n+2),
+.about-view .about-steps li:nth-child(6n+2),
+.about-view .skills-panel > div span:nth-child(6n+2) { --tone: var(--tone-sky); }
+.services-view .service-dashboard-card:nth-child(6n+3),
+.experience-view .experience-work-card:nth-child(6n+3),
+.about-view .about-steps li:nth-child(6n+3),
+.about-view .skills-panel > div span:nth-child(6n+3) { --tone: var(--tone-sand); }
+.services-view .service-dashboard-card:nth-child(6n+4),
+.experience-view .experience-work-card:nth-child(6n+4),
+.about-view .about-steps li:nth-child(6n+4),
+.about-view .skills-panel > div span:nth-child(6n+4) { --tone: var(--tone-sage); }
+.services-view .service-dashboard-card:nth-child(6n+5),
+.experience-view .experience-work-card:nth-child(6n+5),
+.about-view .about-steps li:nth-child(6n+5),
+.about-view .skills-panel > div span:nth-child(6n+5) { --tone: var(--tone-lavender); }
+.services-view .service-dashboard-card:nth-child(6n+6),
+.experience-view .experience-work-card:nth-child(6n+6),
+.about-view .about-steps li:nth-child(6n+6),
+.about-view .skills-panel > div span:nth-child(6n+6) { --tone: var(--tone-rose); }
+
+/* Platforms keep the same color on every page. */
+.projects-view [data-platform="n8n"], .credentials-view [data-platform="n8n"] { --tone: var(--tone-rose); }
+.projects-view [data-platform="Make"], .credentials-view [data-platform="Make"] { --tone: var(--tone-lavender); }
+.projects-view [data-platform="Zapier"], .credentials-view [data-platform="Zapier"] { --tone: var(--tone-copper); }
+.projects-view [data-platform="GoHighLevel"], .credentials-view [data-platform="GoHighLevel"] { --tone: var(--tone-sky); }
+.credentials-view [data-platform="AI Skills"] { --tone: var(--tone-sage); }
+/* Experience tool tags, in their fixed order: Zapier, Make, n8n, REST APIs (sky), Webhooks. */
+.experience-view .experience-stack span:nth-child(1) { --tone: var(--tone-copper); }
+.experience-view .experience-stack span:nth-child(2) { --tone: var(--tone-lavender); }
+.experience-view .experience-stack span:nth-child(3) { --tone: var(--tone-rose); }
+.experience-view .experience-stack span:nth-child(5) { --tone: var(--tone-sage); }
+
+/* Solid icons, numbers and platform tags. Dark text on these colors measures at least 5.8:1. */
+.services-view .service-dashboard-card .service-icon,
+.experience-view .experience-work-card .card-icon { background: rgb(var(--tone)); color: var(--theme-background); border-color: transparent; }
+.about-view .about-steps li::before { background: rgb(var(--tone)); color: var(--theme-background); border-color: transparent; }
+.projects-view .project-card-body > span,
+.credentials-view .credential-card > div > span { display: inline-block; padding: 4px 9px; border-radius: 999px; background: rgb(var(--tone)); color: var(--theme-background); line-height: 1.3; }
+
+/* Light labels and soft tags: the color mixed with white keeps small text easy to read on teal. */
+.services-view .service-dashboard-card .service-kind { color: var(--theme-accent-soft); color: color-mix(in srgb, rgb(var(--tone)) 65%, #fff); }
+.experience-view .experience-stack span,
+.about-view .skills-panel > div span { background: rgba(var(--tone), .15); border-color: rgba(var(--tone), .38); color: var(--theme-text); color: color-mix(in srgb, rgb(var(--tone)) 55%, #fff); }
+
+/* Project filters: a color dot per platform, and the selected filter fills with its color. */
+.projects-view .project-filters button:not([data-platform="All"])::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: rgb(var(--tone)); vertical-align: 1px; }
+.projects-view .project-filters button.active { background: rgb(var(--tone)); border-color: rgb(var(--tone)); color: var(--theme-background); }
+.projects-view .project-filters button.active::before { background: var(--theme-background); }
