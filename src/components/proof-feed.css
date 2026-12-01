@@ -1,0 +1,38 @@
+/* Hero "notification stack": two results visible, a new one slides in at the top every 3.6 seconds. */
+.proof-feed { --feed-item: 70px; --feed-gap: 8px; margin-top: 14px; }
+.proof-feed-note { display: block; margin: 0 0 8px; color: var(--theme-subtle, var(--theme-muted)); font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+.proof-feed-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Shows exactly two items; the one leaving slides out of view at the bottom. */
+.proof-feed-window { height: calc(var(--feed-item) * 2 + var(--feed-gap)); overflow: hidden; }
+.proof-feed-list { display: grid; gap: var(--feed-gap); margin: 0; padding: 0; list-style: none; animation: proof-feed-shift .7s cubic-bezier(.2, .8, .2, 1) both; }
+.proof-feed-list > li:first-child { animation: proof-feed-arrive .7s ease-out both; }
+@keyframes proof-feed-shift { from { transform: translateY(calc(-1 * (var(--feed-item) + var(--feed-gap)))); } to { transform: none; } }
+@keyframes proof-feed-arrive { from { opacity: 0; } 40% { opacity: 0; } to { opacity: 1; } }
+
+.proof-feed-item { --tone: var(--tone-copper); display: flex; align-items: center; gap: 11px; height: var(--feed-item); box-sizing: border-box; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 14px; background: rgba(255, 255, 255, .045); }
+.proof-feed-item[data-tone="sky"] { --tone: var(--tone-sky); }
+.proof-feed-item[data-tone="sand"] { --tone: var(--tone-sand); }
+.proof-feed-item[data-tone="sage"] { --tone: var(--tone-sage); }
+.proof-feed-item[data-tone="lavender"] { --tone: var(--tone-lavender); }
+.proof-feed-item[data-tone="rose"] { --tone: var(--tone-rose); }
+.proof-feed-icon { display: grid; flex: none; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgb(var(--tone)); color: var(--theme-background); }
+.proof-feed-icon svg { width: 15px; height: 15px; }
+.proof-feed-copy { display: grid; gap: 2px; min-width: 0; }
+.proof-feed-copy strong { color: color-mix(in srgb, rgb(var(--tone)) 65%, #fff); font-size: .66rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.proof-feed-copy span { display: -webkit-box; overflow: hidden; color: var(--theme-text); font-size: .8rem; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+
+/* Reduce Motion: every result, no movement. */
+.proof-feed[data-still] .proof-feed-window { height: auto; }
+.proof-feed[data-still] .proof-feed-list, .proof-feed[data-still] .proof-feed-list > li { animation: none; }
+
+/* Narrower desktops: the card is too narrow for two lines, so one taller alert at a time. */
+@media (max-width: 1500px) {
+  .proof-feed { --feed-item: 88px; }
+  .proof-feed:not([data-still]) .proof-feed-window { height: var(--feed-item); }
+  .proof-feed-copy span { -webkit-line-clamp: 3; }
+}
+
+/* Same rule as the old results list: tablets and phones show only the numbers. */
+@media (max-width: 1200px) { .home-view .proof-feed { display: none; } }

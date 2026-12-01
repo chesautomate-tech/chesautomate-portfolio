@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import ProjectPage from '@/components/ProjectPage';
+import ProofFeed, { type ProofFeedItem } from '@/components/ProofFeed';
 import { resolveRoute, viewPath, projectPath, updatePageMetadata, views, type View } from '@/lib/site';
 import { followInternalLink } from '@/lib/navigation';
 import FeaturedCaseStudies from '@/components/FeaturedCaseStudies';
@@ -92,11 +93,11 @@ const services: Service[] = [
   { icon: Puzzle, title: 'Make your tools talk to each other', kind: 'Integrations and data sync', text: 'Connects tools through webhooks and APIs, even without a ready-made integration, and keeps your CRM, email and spreadsheets in sync.', proofLabel: 'Browse the project library', proofPlatform: 'All' },
 ];
 
-const proofResults = [
-  'Booked a callback for a new customer while the owner was on a job',
-  'Caught a possible $180 overpayment on a supplier invoice',
-  'Got a lead who’d gone quiet to reply, “We’re ready to move forward”',
-  'Turned a won deal into a ready-to-plan event record, with nothing retyped',
+const proofResults: ProofFeedItem[] = [
+  { icon: Phone, tone: 'sky', label: 'AI receptionist', text: 'Booked a callback for a new customer while the owner was on a job' },
+  { icon: Receipt, tone: 'sand', label: 'Invoice review', text: 'Caught a possible $180 overpayment on a supplier invoice' },
+  { icon: MessageCircle, tone: 'sage', label: 'Lead reactivation', text: 'Got a lead who’d gone quiet to reply, “We’re ready to move forward”' },
+  { icon: CalendarDays, tone: 'lavender', label: 'Event handoff', text: 'Turned a won deal into a ready-to-plan event record, with nothing retyped' },
 ];
 
 const certificates = [
@@ -230,7 +231,7 @@ function PageHeading({ eyebrow, title, text }: { eyebrow: string; title: string;
 function HomeView({ navigate, onProject }: { navigate: (view: View) => void; onProject: (project: Project) => void }) {
   const featuredProjects = projects.filter(project => project.featured);
   return <div className="view-shell home-view">
-    <section className="home-intro"><div className="intro-copy"><span className="availability-badge"><i /> Taking on new automation projects</span><span className="eyebrow">AI AUTOMATION FOR BUSY TEAMS</span><h1>Stop losing money <span>in the gaps.</span></h1><p>Missed calls. Leads that go quiet. Invoices nobody double-checks. I build AI automations in n8n, Make, Zapier and GoHighLevel that catch them, tested on the messy cases, with your team in charge of the decisions that matter.</p><div className="hero-actions"><a className="primary-action" href="/contact/" onClick={event => followInternalLink(event, () => navigate('contact'))}>Book a free call</a><a className="secondary-action" href="/projects/" onClick={event => followInternalLink(event, () => navigate('projects'))}>See the results</a></div></div><aside className="hero-proof" aria-label="My work at a glance"><span className="card-kicker">MY WORK AT A GLANCE</span><h3>What my automations did</h3><div className="proof-stats"><div><strong>{featuredProjects.length}</strong><span>Case studies</span></div><div><strong>3</strong><span>Video walkthroughs</span></div><div><strong>50+</strong><span>Automations built</span></div></div><ul className="proof-results">{proofResults.map(result => <li key={result}><Check aria-hidden="true" /><span>{result}</span></li>)}</ul></aside></section>
+    <section className="home-intro"><div className="intro-copy"><span className="availability-badge"><i /> Taking on new automation projects</span><span className="eyebrow">AI AUTOMATION FOR BUSY TEAMS</span><h1>Stop losing money <span>in the gaps.</span></h1><p>Missed calls. Leads that go quiet. Invoices nobody double-checks. I build AI automations in n8n, Make, Zapier and GoHighLevel that catch them, tested on the messy cases, with your team in charge of the decisions that matter.</p><div className="hero-actions"><a className="primary-action" href="/contact/" onClick={event => followInternalLink(event, () => navigate('contact'))}>Book a free call</a><a className="secondary-action" href="/projects/" onClick={event => followInternalLink(event, () => navigate('projects'))}>See the results</a></div></div><aside className="hero-proof" aria-label="My work at a glance"><span className="card-kicker">MY WORK AT A GLANCE</span><div className="proof-stats"><div><strong>{featuredProjects.length}</strong><span>Case studies</span></div><div><strong>3</strong><span>Video walkthroughs</span></div><div><strong>50+</strong><span>Automations built</span></div></div><ProofFeed items={proofResults} /></aside></section>
     <section className="tool-rail" aria-label="Automation platforms"><div className="tool-rail-label"><span>CORE TOOLKIT</span><strong>Platforms I build with</strong></div><div className="tool-rail-marquee"><div className="tool-rail-track">{[...platforms, ...platforms, ...platforms].map((item, index) => <div className={`tool-logo ${item.className}`} key={`${item.name}-${index}`} aria-hidden={index >= platforms.length}><img src={item.logo} alt={index < platforms.length ? item.name : ''} /></div>)}</div></div></section>
     <FeaturedCaseStudies projects={featuredProjects} onProject={onProject} />
     <section className="supporting-tools" aria-labelledby="supporting-tools-title">
