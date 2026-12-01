@@ -18,3 +18,9 @@
 
 .experience-insight { max-width: 72ch; margin: 18px 0 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--theme-accent); color: var(--theme-text); font-size: 1rem; line-height: 1.6; }
 .experience-insight strong { color: var(--theme-accent-soft); }
+/* December 1: the box became a link to the ClearNest walkthrough. */
+.experience-insight-link { display: block; text-decoration: none; transition: border-color .2s ease, background-color .2s ease; border-radius: 0 10px 10px 0; }
+.experience-insight-link svg { display: inline-block; width: 17px; height: 17px; margin-left: 2px; vertical-align: -3px; color: var(--theme-accent); transition: transform .2s ease; }
+.experience-insight-link:is(:hover, :focus-visible) { background: rgba(var(--theme-accent-rgb), .07); }
+.experience-insight-link:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 3px; }
+.experience-insight-link:is(:hover, :focus-visible) svg { transform: translateX(3px); }

@@ -222,7 +222,7 @@ export default function Index({ initialPath = '/' }: { initialPath?: string }) {
         {notFound ? <div className="view-shell"><PageHeading eyebrow="404" title="This page took a wrong turn." text="Good automations plan for that too. Head back home or explore the case studies." /><a className="primary-action" href="/" onClick={event => followInternalLink(event, () => navigate('home'))}>Back to home</a></div> : routeProject ? <ProjectPage project={routeProject} onBack={() => navigate('projects')} onDiscuss={() => navigate('contact')} /> : <>
         {view === 'home' && <HomeView navigate={navigate} onProject={openProject} />}
         {view === 'projects' && <ProjectsView platform={platform} setPlatform={setPlatform} projects={filteredProjects} onProject={openProject} />}
-        {view === 'experience' && <ExperienceView navigate={navigate} />}
+        {view === 'experience' && <ExperienceView navigate={navigate} onProject={openProject} />}
         {view === 'services' && <ServicesView navigate={navigate} onProject={openProject} onLibrary={next => { setPlatform(next); navigate('projects'); }} />}
         {view === 'credentials' && <CredentialsView onCertificate={(certificate, opener) => {
           dialogOpener.current = opener;
@@ -276,7 +276,8 @@ function ProjectsView({ platform, setPlatform, projects: visibleProjects, onProj
   return <div className="view-shell projects-view"><PageHeading eyebrow="PROJECTS" title="See it working before you hire me." text={`Start with the four case studies, each with a tested result. Then browse all ${projects.length} workflows across n8n, Make, Zapier and GoHighLevel.`} /><div className="project-filters" role="group" aria-label="Filter projects by platform">{filters.map(filter => <button type="button" key={filter} data-platform={filter} className={platform === filter ? 'active' : ''} onClick={() => setPlatform(filter)}>{filter}</button>)}</div><div className="dashboard-project-grid">{visibleProjects.map(project => <a className="dashboard-project-card" data-platform={project.platform} href={projectPath(project)} key={`${project.platform}-${project.title}`} onClick={event => followInternalLink(event, () => onProject(project))}><div className="project-image"><img src={project.image} alt={`${project.title} workflow`} loading="lazy" /></div><div className="project-card-body"><span>{project.platform}</span><h3>{project.title}</h3><p>{project.description || `A ${project.platform} workflow I built. Open it to see every step.`}</p><small>View workflow <ChevronRight /></small></div></a>)}</div></div>;
 }
 
-function ExperienceView({ navigate }: { navigate: (view: View) => void }) {
+function ExperienceView({ navigate, onProject }: { navigate: (view: View) => void; onProject: (project: Project) => void }) {
+  const clearNest = projects.find(project => project.title.startsWith('ClearNest'));
   const responsibilities = [
     { icon: Workflow, title: 'Briefs into working logic', text: 'Turned written briefs into multi-step workflows with branches, lookups and handoffs between apps.' },
     { icon: Network, title: 'Clean data, connected apps', text: 'Cleaned and reformatted incoming data, used formulas for calculations, and connected apps through REST APIs and webhooks.' },
@@ -299,8 +300,8 @@ function ExperienceView({ navigate }: { navigate: (view: View) => void }) {
         <p>Contract work only. My own builds are in Projects.</p>
       </aside>
     </article>
-    <p className="experience-insight"><strong>What 50+ workflows taught me:</strong> the happy path is the easy part. Real customers send blank fields, wrong numbers and repeat requests, so that’s what I test for.</p>
     <p className="experience-confidentiality">Contract details stay private, so the case studies on this site are my own independent builds.</p>
+    {clearNest && <a className="experience-insight experience-insight-link" href={projectPath(clearNest)} onClick={event => followInternalLink(event, () => onProject(clearNest))}><strong>See how I build.</strong> Watch the video walkthrough of Alex, the AI receptionist that books callbacks while the owner is busy. <ChevronRight aria-hidden="true" /></a>}
     <section className="experience-responsibilities" aria-labelledby="experience-work-heading">
       <div className="experience-section-heading"><span className="card-kicker">WHAT I DELIVERED</span><h3 id="experience-work-heading">What the work involved</h3></div>
       <div className="experience-work-grid">{responsibilities.map(item => { const Icon = item.icon; return <article className="experience-work-card" key={item.title}><span className="card-icon"><Icon /></span><h4>{item.title}</h4><p>{item.text}</p></article>; })}</div>
