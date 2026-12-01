@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Award, Bot, BriefcaseBusiness, CalendarDays, Check, ChevronRight, CircleUserRound, Copy, ExternalLink,
   FolderKanban, Home, Layers3, Linkedin, Mail, MapPin, Menu, MessageCircle, Network,
@@ -7,6 +7,7 @@ import {
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import ProjectPage from '@/components/ProjectPage';
 import ProofFeed, { type ProofFeedItem } from '@/components/ProofFeed';
+import LetsWorkTogether from '@/components/LetsWorkTogether';
 import { resolveRoute, viewPath, projectPath, updatePageMetadata, views, type View } from '@/lib/site';
 import { followInternalLink } from '@/lib/navigation';
 import FeaturedCaseStudies from '@/components/FeaturedCaseStudies';
@@ -40,6 +41,7 @@ import '@/dashboard.css';
 import '@/experience.css';
 import '@/copy-refresh.css';
 import '@/tone-cards.css';
+import '@/page-transition.css';
 
 
 const emailAddress = 'chesautomate@gmail.com';
@@ -152,14 +154,27 @@ export default function Index({ initialPath = '/' }: { initialPath?: string }) {
 
   useEffect(() => { updatePageMetadata(path); }, [path]);
 
+  // Page change, same feel as the "Let's work together" click: the current page lifts and fades,
+  // then the next one rises in. Reduce Motion swaps instantly. See page-transition.css.
+  const [transition, setTransition] = useState<'out' | null>(null);
+  const transitionTimer = useRef<number>();
+  useEffect(() => () => window.clearTimeout(transitionTimer.current), []);
   const navigateTo = (next: string) => {
-    window.history.pushState(null, '', next);
-    setPath(next);
     setMenuOpen(false);
-    requestAnimationFrame(() => {
-      document.getElementById('dashboard-main')?.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    });
+    window.clearTimeout(transitionTimer.current);
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const swap = () => {
+      window.history.pushState(null, '', next);
+      setPath(next);
+      setTransition(null);
+      requestAnimationFrame(() => {
+        document.getElementById('dashboard-main')?.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      });
+    };
+    if (still) return swap();
+    setTransition('out');
+    transitionTimer.current = window.setTimeout(swap, 160);
   };
   const navigate = (next: View) => navigateTo(viewPath(next));
   const openProject = (project: Project) => navigateTo(projectPath(project));
@@ -201,7 +216,9 @@ export default function Index({ initialPath = '/' }: { initialPath?: string }) {
         <p className="sidebar-foot">© 2026 Chester Wapanio</p>
       </aside>
 
-      <main id="dashboard-main" className="dashboard-main" tabIndex={-1}>
+      <main id="dashboard-main" className="dashboard-main" tabIndex={-1} data-transition={transition ?? undefined}>
+        {/* Keyed by path so every page change mounts fresh content and plays the rise-in, even between two project pages. */}
+        <Fragment key={path}>
         {notFound ? <div className="view-shell"><PageHeading eyebrow="404" title="This page took a wrong turn." text="Good automations plan for that too. Head back home or explore the case studies." /><a className="primary-action" href="/" onClick={event => followInternalLink(event, () => navigate('home'))}>Back to home</a></div> : routeProject ? <ProjectPage project={routeProject} onBack={() => navigate('projects')} onDiscuss={() => navigate('contact')} /> : <>
         {view === 'home' && <HomeView navigate={navigate} onProject={openProject} />}
         {view === 'projects' && <ProjectsView platform={platform} setPlatform={setPlatform} projects={filteredProjects} onProject={openProject} />}
@@ -214,6 +231,7 @@ export default function Index({ initialPath = '/' }: { initialPath?: string }) {
         {view === 'about' && <AboutView navigate={navigate} />}
         {view === 'contact' && <ContactView />}
         </>}
+        </Fragment>
       </main>
 
       <Dialog open={!!selectedCertificate} onOpenChange={(open) => { if (!open) setSelectedCertificate(null); }}>
@@ -249,6 +267,7 @@ function HomeView({ navigate, onProject }: { navigate: (view: View) => void; onP
       <button className="bento-card credentials-card" type="button" onClick={() => navigate('credentials')}><span className="card-icon"><Award /></span><span className="card-kicker">CREDENTIALS</span><h3>Training behind the work</h3><div className="cert-preview"><img src={n8nCert} alt="Complete n8n training certificate preview" /></div><span className="credential-card-link">View all credentials <ChevronRight /></span></button>
       <button className="bento-card contact-card" type="button" onClick={() => navigate('contact')}><span className="card-icon"><Mail /></span><span className="card-kicker">AVAILABLE FOR OPPORTUNITIES</span><h3>What’s one task your team repeats every day?</h3><p>That’s usually the best place to start. Let’s talk about it.</p></button>
     </section>
+    <LetsWorkTogether href={viewPath('contact')} onBook={() => navigate('contact')} />
   </div>;
 }
 
