@@ -22,6 +22,8 @@ export default function FeaturedCaseStudies({ projects, onProject }: { projects:
         move(event.key === 'ArrowRight' ? 1 : -1);
       }
     }}>
+      {/* Decorative scene photo behind each case study's text (featured-case-studies.css, "Scene photos"). */}
+      {project.caseStudy && <span className={`featured-scene featured-scene-${project.caseStudy}`} aria-hidden="true" />}
       <div className="featured-showcase-header">
         <span className="card-kicker">FEATURED CASE STUDIES</span>
         <span className="featured-showcase-count" aria-live="polite" aria-atomic="true"><span className="sr-only">{project.title}. </span>{index + 1} of {projects.length}</span>

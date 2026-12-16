@@ -73,12 +73,53 @@
 @media (max-width: 520px) {
   .contact-view { padding-inline: 0; }
   .contact-view > .page-heading { padding-inline: 18px; }
-  .booking-link { margin-left: 18px; }
   .booking-calendar {
     height: calc(100vh - 80px);
     height: calc(100dvh - 80px);
     border-inline: 0;
     border-radius: 0;
+  }
+}
+
+/* Side panel beside the scheduler: Calendly's free plan can't be restyled, so the space around it explains the call */
+.booking-layout { display: grid; grid-template-columns: minmax(250px, 300px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.booking-panel {
+  position: sticky; top: 20px; display: grid; gap: 18px; padding: 22px;
+  border: 1px solid var(--theme-border); border-radius: 18px;
+  background: linear-gradient(160deg, rgba(var(--theme-accent-rgb), .1), transparent 55%), var(--theme-surface-raised);
+}
+.booking-facts { display: grid; gap: 9px; margin: 0; padding: 0 0 16px; list-style: none; border-bottom: 1px solid var(--theme-border); }
+.booking-facts li { display: flex; align-items: center; gap: 9px; font-size: .86rem; color: var(--theme-text); }
+.booking-facts svg { width: 16px; height: 16px; flex: none; color: var(--theme-accent); }
+.booking-panel h3 { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--theme-subtle); }
+.booking-steps { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: booking-step; }
+.booking-steps li { position: relative; padding-left: 38px; font-size: .84rem; line-height: 1.5; color: var(--theme-muted); counter-increment: booking-step; }
+.booking-steps li::before {
+  content: counter(booking-step); position: absolute; left: 0; top: 1px; display: grid; place-items: center;
+  width: 26px; height: 26px; border-radius: 50%; font-size: .75rem; font-weight: 700;
+  color: var(--theme-accent); background: rgba(var(--theme-accent-rgb), .14);
+}
+.booking-steps strong { display: block; color: var(--theme-text); font-weight: 650; }
+.booking-panel .booking-link { margin: 0; }
+/* Narrow screens: the calendar comes first so booking stays one scroll away; the panel follows it */
+@media (max-width: 1100px) {
+  .booking-layout { grid-template-columns: minmax(0, 1fr); }
+  .booking-panel { position: static; order: 2; }
+}
+@media (max-width: 520px) {
+  .booking-panel { margin-inline: 18px; }
+}
+/* Rounded calendar (Chester, Dec 17: "Make the calendar's edges a bit round"). Calendly draws its own white card
+   inside the frame, and it can't be styled from here. In frames under about 900px wide (every desktop and most
+   tablet sizes here) that card has square corners, is 680px wide (or the whole frame, if narrower) and 600px tall,
+   and sits at the top of the frame. So above phone width the frame is sized to the card (680 x 600 plus the 1px
+   border), and the frame's 18px corners, the same as the side panel's, round it. After a day is picked, Calendly
+   shows the times at the top of the frame and scrolls inside it. Phones keep the edge-to-edge calendar. */
+@media (min-width: 521px) {
+  .booking-calendar {
+    max-width: 682px;
+    height: min(602px, calc(100vh - 40px));
+    height: min(602px, calc(100dvh - 40px));
   }
 }
 

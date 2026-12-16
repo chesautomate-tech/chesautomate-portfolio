@@ -88,3 +88,60 @@
   .featured-showcase h3 { font-size: 25px; }
   .featured-showcase-preview img { height: 190px; }
 }
+
+/* Scene photos (Chester, Dec 16: "put a picture on the current published portfolio, similar on what we did
+   earlier... Make sure it's on its theme"). The same four photos as the Midnight Signal redesign (D-153, D-155),
+   washed in this theme's deep teal with a little copper light so they belong to the panel. Each slide renders a
+   decorative <span class="featured-scene"> (aria-hidden) with a class for its case study; a new case study needs
+   a photo rule here. The photo sits behind the text, darkened so the words stay readable, and fades into the
+   panel before the video or diagram. Nothing moves.
+   Each photo shows a moment of its automation (Chester then asked for the best fit, Dec 16, D-158). Three are
+   D-155's; Invoice review changed. All are from Unsplash (Unsplash License: free to use, no credit required),
+   resized to 1200px WebP.
+   - ClearNest: a customer calling with an inquiry. Vitaly Gariev, unsplash.com/photos/aWY55S07SZg
+   - Lead reactivation: a lead smiling at a check-in on her phone. Brooke Cagle, unsplash.com/photos/eL4xIEuHzzk
+   - Invoice review: going down a bill line by line with a pen. Giorgio Tomassetti, unsplash.com/photos/Dtx8nMCwSqo
+   - Northline: an event hall set up and ready. Matt Benson, unsplash.com/photos/cQxEJoQZ_-E */
+.featured-showcase { isolation: isolate; }
+.featured-scene {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 46%;
+  z-index: -1;
+  pointer-events: none;
+  background: 50% 50% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 92%);
+  mask-image: linear-gradient(90deg, #000 55%, transparent 92%);
+}
+.featured-scene::before,
+.featured-scene::after { content: ""; position: absolute; inset: 0; }
+/* Teal wash: moves the photo's colours toward the theme's deep teal and keeps its light and shade. */
+.featured-scene::before { background: var(--theme-depth); mix-blend-mode: color; opacity: .45; }
+/* Darkening in the panel's own teal (#0d252a, --theme-surface), with the copper light low on the left. */
+.featured-scene::after {
+  background:
+    radial-gradient(ellipse at 0% 100%, rgba(var(--theme-accent-rgb), .14), transparent 60%),
+    linear-gradient(180deg, rgba(13, 37, 42, .5) 0%, rgba(13, 37, 42, .66) 40%, rgba(13, 37, 42, .9) 100%);
+}
+.featured-scene-clearnest { background-image: url("../assets/clearnest-caller.webp"); background-position: 62% 30%; }
+.featured-scene-lead-reactivation { background-image: url("../assets/lead-reactivation-reader.webp"); background-position: 55% 30%; }
+.featured-scene-invoice-review { background-image: url("../assets/invoice-review-bill.webp"); }
+.featured-scene-northline { background-image: url("../assets/northline-venue.webp"); }
+.featured-scene ~ .featured-showcase-header,
+.featured-scene ~ #featured-case-slide .featured-showcase-copy { text-shadow: 0 1px 12px rgba(0, 0, 0, .75); }
+/* Up to 1200px the text sits above the video (presentation.css), so the photo spans the top of the panel
+   and fades out downward, before the video. The text runs across the photo here, so it's a little darker. */
+@media (max-width: 1200px) {
+  .featured-scene {
+    inset: 0 0 auto 0;
+    width: auto;
+    height: 430px;
+    -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+  }
+  .featured-scene::after {
+    background:
+      radial-gradient(ellipse at 0% 100%, rgba(var(--theme-accent-rgb), .14), transparent 60%),
+      linear-gradient(180deg, rgba(13, 37, 42, .62) 0%, rgba(13, 37, 42, .74) 45%, rgba(13, 37, 42, .9) 100%);
+  }
+}

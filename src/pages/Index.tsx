@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Award, Bot, BriefcaseBusiness, CalendarDays, Check, ChevronRight, CircleUserRound, Copy, ExternalLink,
-  FolderKanban, Home, Layers3, Linkedin, Mail, MapPin, Menu, MessageCircle, Network,
+  Award, Bot, BriefcaseBusiness, CalendarDays, Check, ChevronRight, CircleUserRound, Clock, Copy, ExternalLink,
+  FolderKanban, Globe, Home, Layers3, Linkedin, Mail, MapPin, Menu, MessageCircle, Network,
   Phone, Puzzle, Receipt, Workflow, X,
 } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
@@ -332,7 +332,7 @@ function AboutView({ navigate }: { navigate: (view: View) => void }) {
     { title: 'Keep you in charge.', text: 'When a decision matters, the workflow asks your team instead of guessing, so nothing important happens without you.' },
     { title: 'Hand it over in plain English.', text: 'I walk your team through how it works, so everyone knows what it does and what to check if something looks wrong.' },
   ];
-  return <div className="view-shell about-view"><PageHeading eyebrow="ABOUT" title="I build automations that keep working after the demo." text="I’m Chester Wapanio, an AI Automation Specialist in Bohol, Philippines. My automations answer inquiries, follow up with leads and catch costly mistakes, so your team spends its time on the work only people can do." /><section className="about-panel"><div className="about-copy"><h3>How I work</h3><ol className="about-steps">{steps.map(step => <li key={step.title}><strong>{step.title}</strong> {step.text}</li>)}</ol><p className="about-closing">On my last contract, I built and tested 50+ business workflows across Zapier, Make and n8n.</p></div><div className="about-profile-card"><img src={profile} alt="Chester Wapanio" /><strong>Chester Wapanio</strong><span>AI Automation Specialist</span><small><MapPin /> Bohol, Philippines · GMT+8</small><button className="primary-action" type="button" onClick={() => navigate('contact')}>Book a free call</button></div></section><section className="skills-panel"><span className="card-kicker">AUTOMATION CAPABILITIES</span><h3>The skills behind every build.</h3><div>{skills.map(skill => <span key={skill}>{skill}</span>)}</div></section></div>;
+  return <div className="view-shell about-view"><PageHeading eyebrow="ABOUT" title="Automation built around how your business works." text="I’m Chester Wapanio, an AI Automation Specialist in Bohol, Philippines. My automations answer inquiries, follow up with leads and catch costly mistakes, so your team spends its time on the work only people can do." /><section className="about-panel"><div className="about-copy"><h3>How I work</h3><ol className="about-steps">{steps.map(step => <li key={step.title}><strong>{step.title}</strong> {step.text}</li>)}</ol><p className="about-closing">On my last contract, I built and tested 50+ business workflows across Zapier, Make and n8n.</p></div><div className="about-profile-card"><img src={profile} alt="Chester Wapanio" /><strong>Chester Wapanio</strong><span>AI Automation Specialist</span><small><MapPin /> Bohol, Philippines · GMT+8</small><button className="primary-action" type="button" onClick={() => navigate('contact')}>Book a free call</button></div></section><section className="skills-panel"><span className="card-kicker">AUTOMATION CAPABILITIES</span><h3>The skills behind every build.</h3><div>{skills.map(skill => <span key={skill}>{skill}</span>)}</div></section></div>;
 }
 
 function ContactView() {
@@ -341,16 +341,31 @@ function ContactView() {
       <PageHeading
         eyebrow="BOOK A CALL"
         title="Find your first automation in 30 minutes."
-        text="Book a free call and tell me what’s eating your week. We’ll pick the one process worth automating first, and you’ll leave with a plan, whether or not we work together."
+        text="Pick any time below. Here’s how the 30 minutes go."
       />
-      <a className="booking-link" href={bookingUrl} target="_blank" rel="noreferrer">
-        Open in Calendly <ExternalLink size={15} />
-      </a>
-      <iframe
-        className="booking-calendar"
-        src={bookingEmbedUrl}
-        title="Book a 30-minute call with Chester Wapanio"
-      />
+      <div className="booking-layout">
+        <aside className="booking-panel" aria-labelledby="booking-panel-title">
+          <ul className="booking-facts">
+            <li><Clock aria-hidden="true" />30 minutes</li>
+            <li><Check aria-hidden="true" />Free call</li>
+            <li><Globe aria-hidden="true" />Times show in your time zone</li>
+          </ul>
+          <h3 id="booking-panel-title">On the call</h3>
+          <ol className="booking-steps">
+            <li><strong>Tell me what’s eating your week.</strong> Which tasks repeat, and where the hours go.</li>
+            <li><strong>We pick one process to automate first.</strong> The one worth the most time, not just the obvious one.</li>
+            <li><strong>You leave with a plan.</strong> Use it whether or not we work together.</li>
+          </ol>
+          <a className="booking-link" href={bookingUrl} target="_blank" rel="noreferrer">
+            Open in Calendly <ExternalLink size={15} />
+          </a>
+        </aside>
+        <iframe
+          className="booking-calendar"
+          src={bookingEmbedUrl}
+          title="Book a 30-minute call with Chester Wapanio"
+        />
+      </div>
     </div>
   );
 }
